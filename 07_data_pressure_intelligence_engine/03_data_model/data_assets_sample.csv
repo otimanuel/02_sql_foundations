@@ -1,0 +1,6 @@
+asset_id,asset_name,asset_type,owner_team,storage_location,retention_state,estimated_size_gb,sensitivity_level
+A001,CustomerSupportLogs,log_data,Operations,S3_Hot,hot,120,internal
+A002,ArchivedTickets,archive_docs,Support,S3_Archive,archive,480,internal
+A003,AIEmbeddingStore,vector_index,AIPlatform,VectorDB_01,hot,95,confidential
+A004,LegacyExports,csv_exports,Finance,SharedDrive_01,warm,210,confidential
+A005,PolicyDocuments,documents,Governance,SharePoint_01,warm,35,internal

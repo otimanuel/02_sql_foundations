@@ -1,0 +1,5 @@
+workflow_id,workflow_name,owner_team,ai_related,frequency_per_day,source_asset_id,output_asset_id
+W001,SupportSearchAssistant,AIPlatform,True,300,A001,A003
+W002,MonthlyFinanceExport,Finance,False,2,A004,A004
+W003,PolicyRetrievalBot,Governance,True,75,A005,A003
+W004,ArchiveSyncJob,Support,False,8,A001,A002

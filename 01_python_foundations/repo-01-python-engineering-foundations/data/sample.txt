@@ -1,0 +1,3 @@
+Emmanuel is building a strong engineering foundation.
+Python is now becoming part of the daily workflow.
+Reliable systems require clean structure and testing.

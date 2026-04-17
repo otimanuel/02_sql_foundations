@@ -1,0 +1,6 @@
+location_id,location_name,location_type,monthly_cost_estimate,region,archive_supported
+L001,S3_Hot,ObjectStorage,850,eu-west-2,True
+L002,S3_Archive,ArchiveStorage,210,eu-west-2,True
+L003,VectorDB_01,VectorStore,640,eu-west-2,False
+L004,SharedDrive_01,FileStorage,300,uk-south,False
+L005,SharePoint_01,SaaSContent,260,eu-west-2,False

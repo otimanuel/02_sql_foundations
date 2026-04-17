@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Emmanuel",
+    "score": 85,
+    "passed": true
+  },
+  {
+    "name": "Ama",
+    "score": 72,
+    "passed": true
+  },
+  {
+    "name": "Kojo",
+    "score": 48,
+    "passed": false
+  },
+  {
+    "name": "Akosua",
+    "score": 91,
+    "passed": true
+  },
+  {
+    "name": "Yaw",
+    "score": 65,
+    "passed": true
+  }
+]
