@@ -93,25 +93,65 @@ def derive_hints(record: dict[str, Any]) -> dict[str, str]:
     }
 
 
-def build_output_record(record: dict[str, Any], hints: dict[str, str]) -> dict[str, Any]:
-    if (
-        hints["storage_cost_band"] == "moderate"
-        and hints["value_fit_hint"] == "high"
-        and hints["trust_constraint_hint"] == "high"
-    ):
-        pressure_score = 4.0
-        value_fit_score = 4.4
+def score_record(record: dict[str, Any], hints: dict[str, str]) -> tuple[float, float, str]:
+    pressure_score = 2.5
+    value_fit_score = 2.5
+
+    if hints["storage_cost_band"] == "high":
+        pressure_score += 1.0
+    elif hints["storage_cost_band"] == "moderate":
+        pressure_score += 0.5
+
+    if hints["ai_amplification_hint"] == "high":
+        pressure_score += 1.0
+        value_fit_score += 1.0
+
+    if hints["value_fit_hint"] == "high":
+        value_fit_score += 0.9
+    elif hints["value_fit_hint"] == "moderate":
+        value_fit_score += 0.4
+
+    if hints["trust_constraint_hint"] == "critical":
+        trust_level = "Critical"
+    elif hints["trust_constraint_hint"] == "high":
         trust_level = "High"
-        interpretation = "high-pressure, high-value, trust-constrained"
-        suggested_action = "optimize carefully"
-        notes = "review caching, lifecycle, and access controls"
     else:
-        pressure_score = 3.0
-        value_fit_score = 3.0
         trust_level = "Moderate"
-        interpretation = "moderate-pressure review candidate"
-        suggested_action = "review"
-        notes = "review lifecycle and governance fit"
+
+    return round(pressure_score, 1), round(value_fit_score, 1), trust_level
+
+
+def interpret_record(
+    pressure_score: float,
+    value_fit_score: float,
+    trust_level: str,
+) -> tuple[str, str, str]:
+    if pressure_score >= 3.5 and value_fit_score >= 4.0 and trust_level in {"High", "Critical"}:
+        return (
+            "high-pressure, high-value, trust-constrained",
+            "optimize carefully",
+            "review caching, lifecycle, and access controls",
+        )
+
+    if pressure_score >= 3.5 and value_fit_score < 3.5:
+        return (
+            "high-pressure, weaker value-fit",
+            "reduce / deduplicate",
+            "review lifecycle, duplication, and ownership metadata",
+        )
+
+    return (
+        "moderate-pressure review candidate",
+        "review",
+        "review lifecycle and governance fit",
+    )
+
+
+def build_output_record(record: dict[str, Any], hints: dict[str, str]) -> dict[str, Any]:
+    pressure_score, value_fit_score, trust_level = score_record(record, hints)
+    interpretation, suggested_action, notes = interpret_record(
+        pressure_score, value_fit_score, trust_level
+    )
 
     return {
         "asset_name": record["asset_name"],
@@ -121,6 +161,7 @@ def build_output_record(record: dict[str, Any], hints: dict[str, str]) -> dict[s
         "interpretation": interpretation,
         "suggested_action": suggested_action,
         "notes": notes,
+        "derived_hints": hints,
     }
 
 

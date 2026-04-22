@@ -5,5 +5,12 @@
   "trust_level": "High",
   "interpretation": "high-pressure, high-value, trust-constrained",
   "suggested_action": "optimize carefully",
-  "notes": "review caching, lifecycle, and access controls"
+  "notes": "review caching, lifecycle, and access controls",
+  "derived_hints": {
+    "storage_cost_band": "moderate",
+    "retention_review_needed": "no",
+    "trust_constraint_hint": "high",
+    "value_fit_hint": "high",
+    "ai_amplification_hint": "high"
+  }
 }

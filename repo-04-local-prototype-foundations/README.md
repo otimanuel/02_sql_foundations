@@ -22,3 +22,9 @@ data/
 output/
   sample_output.json
 README.md
+
+## Month 3 Day 3 Progress
+This stage adds:
+- improved score calculation
+- derived hints in the output
+- more responsive interpretation logic
