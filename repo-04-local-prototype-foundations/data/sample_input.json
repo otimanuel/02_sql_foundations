@@ -1,0 +1,9 @@
+{
+  "asset_name": " AIEmbeddingStore ",
+  "estimated_size_gb": 95,
+  "retention_state": "HOT",
+  "sensitivity_level": "Confidential",
+  "owner_team": "AIPlatform",
+  "storage_location": "VectorDB_01",
+  "ai_related": true
+}

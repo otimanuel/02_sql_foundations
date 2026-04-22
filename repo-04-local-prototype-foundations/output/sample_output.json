@@ -1,0 +1,9 @@
+{
+  "asset_name": "AIEmbeddingStore",
+  "pressure_score": 4.0,
+  "value_fit_score": 4.4,
+  "trust_level": "High",
+  "interpretation": "high-pressure, high-value, trust-constrained",
+  "suggested_action": "optimize carefully",
+  "notes": "review caching, lifecycle, and access controls"
+}
