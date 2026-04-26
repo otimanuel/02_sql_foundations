@@ -1,0 +1,20 @@
+[
+  {
+    "asset_name": " AIEmbeddingStore ",
+    "estimated_size_gb": 95,
+    "retention_state": "HOT",
+    "sensitivity_level": "Confidential",
+    "owner_team": "AIPlatform",
+    "storage_location": "VectorDB_01",
+    "ai_related": true
+  },
+  {
+    "asset_name": " LegacyExports ",
+    "estimated_size_gb": 210,
+    "retention_state": "WARM",
+    "sensitivity_level": "Confidential",
+    "owner_team": "Finance",
+    "storage_location": "SharedDrive_01",
+    "ai_related": false
+  }
+]

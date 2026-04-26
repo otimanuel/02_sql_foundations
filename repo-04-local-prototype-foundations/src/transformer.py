@@ -102,6 +102,9 @@ def score_record(record: dict[str, Any], hints: dict[str, str]) -> tuple[float, 
     elif hints["storage_cost_band"] == "moderate":
         pressure_score += 0.5
 
+    if hints["retention_review_needed"] == "yes":
+        pressure_score += 0.3
+
     if hints["ai_amplification_hint"] == "high":
         pressure_score += 1.0
         value_fit_score += 1.0
@@ -172,27 +175,32 @@ def transform_record(record: dict[str, Any]) -> dict[str, Any]:
     return build_output_record(normalized, hints)
 
 
-def load_json_file(path: str) -> dict[str, Any]:
+def transform_records(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    return [transform_record(record) for record in records]
+
+
+def load_json_file(path: str) -> Any:
     with open(path, "r", encoding="utf-8") as file:
         return json.load(file)
 
 
-def save_json_file(path: str, data: dict[str, Any]) -> None:
+def save_json_file(path: str, data: Any) -> None:
     with open(path, "w", encoding="utf-8") as file:
         json.dump(data, file, indent=2)
 
 
 def main() -> None:
     root = Path(__file__).resolve().parent.parent
-    input_path = root / "data" / "sample_input.json"
-    output_path = root / "output" / "sample_output.json"
+    input_path = root / "data" / "batch_input.json"
+    output_path = root / "output" / "batch_output.json"
 
-    input_record = load_json_file(str(input_path))
-    output_record = transform_record(input_record)
-    save_json_file(str(output_path), output_record)
+    input_records = load_json_file(str(input_path))
+    output_records = transform_records(input_records)
+    save_json_file(str(output_path), output_records)
 
-    print("Prototype transformation complete.")
-    print(output_record)
+    print("Batch prototype transformation complete.")
+    for output_record in output_records:
+        print(output_record)
 
 
 if __name__ == "__main__":

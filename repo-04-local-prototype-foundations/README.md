@@ -23,8 +23,20 @@ output/
   sample_output.json
 README.md
 
+## Month 3 Day 2 Progress
+This stage adds:
+- the first actual transformation script
+- one-record validation and normalization behavior
+- local JSON input-to-output processing
+
 ## Month 3 Day 3 Progress
 This stage adds:
 - improved score calculation
 - derived hints in the output
 - more responsive interpretation logic
+
+## Month 3 Day 5 Progress
+This stage adds:
+- infrastructure pressure thinking in the wider flagship
+- batch-processing concept for the local prototype
+- local demo direction for presenting record differences
