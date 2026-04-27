@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "asset_name": "AIEmbeddingStore",
+    "priority_rank": 1,
+    "pressure_score": 4.0,
+    "suggested_action": "optimize carefully",
+    "interpretation": "high-pressure, high-value, trust-constrained"
+  },
+  {
+    "asset_name": "LegacyExports",
+    "priority_rank": 2,
+    "pressure_score": 3.8,
+    "suggested_action": "reduce / deduplicate",
+    "interpretation": "high-pressure, weaker value-fit"
+  }
+]
