@@ -179,6 +179,21 @@ def transform_records(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return [transform_record(record) for record in records]
 
 
+def build_summary(outputs: list[dict[str, Any]]) -> dict[str, Any]:
+    high_pressure_count = sum(1 for item in outputs if item["pressure_score"] >= 3.5)
+    optimize_count = sum(1 for item in outputs if item["suggested_action"] == "optimize carefully")
+    reduce_count = sum(1 for item in outputs if item["suggested_action"] == "reduce / deduplicate")
+    review_count = sum(1 for item in outputs if item["suggested_action"] == "review")
+
+    return {
+        "records_processed": len(outputs),
+        "high_pressure_records": high_pressure_count,
+        "optimize_carefully_count": optimize_count,
+        "reduce_deduplicate_count": reduce_count,
+        "review_count": review_count,
+    }
+
+
 def load_json_file(path: str) -> Any:
     with open(path, "r", encoding="utf-8") as file:
         return json.load(file)
@@ -193,12 +208,19 @@ def main() -> None:
     root = Path(__file__).resolve().parent.parent
     input_path = root / "data" / "batch_input.json"
     output_path = root / "output" / "batch_output.json"
+    summary_path = root / "output" / "summary_output.json"
 
     input_records = load_json_file(str(input_path))
     output_records = transform_records(input_records)
+    summary = build_summary(output_records)
+
     save_json_file(str(output_path), output_records)
+    save_json_file(str(summary_path), summary)
 
     print("Batch prototype transformation complete.")
+    print("\nSummary:")
+    print(summary)
+    print("\nDetailed outputs:")
     for output_record in output_records:
         print(output_record)
 

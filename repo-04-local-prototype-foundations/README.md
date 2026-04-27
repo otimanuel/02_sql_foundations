@@ -40,3 +40,9 @@ This stage adds:
 - infrastructure pressure thinking in the wider flagship
 - batch-processing concept for the local prototype
 - local demo direction for presenting record differences
+
+## Month 4 Day 1 Progress
+This stage adds:
+- first controlled batch-processing behavior
+- one input file containing multiple records
+- one output file containing multiple results
