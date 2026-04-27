@@ -1,0 +1,16 @@
+[
+  {
+    "asset_name": "AIEmbeddingStore",
+    "pressure_score": 4.0,
+    "value_fit_score": 4.4,
+    "trust_level": "High",
+    "suggested_action": "optimize carefully"
+  },
+  {
+    "asset_name": "LegacyExports",
+    "pressure_score": 3.8,
+    "value_fit_score": 2.9,
+    "trust_level": "High",
+    "suggested_action": "reduce / deduplicate"
+  }
+]

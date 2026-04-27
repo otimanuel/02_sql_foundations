@@ -52,3 +52,9 @@ This stage adds:
 - batch summary generation
 - a summary output JSON file
 - cleaner local demo behavior through grouped result reporting
+
+## Month 4 Day 3 Progress
+This stage adds:
+- a comparison output JSON file
+- cleaner side-by-side result formatting
+- more demo-friendly output structure

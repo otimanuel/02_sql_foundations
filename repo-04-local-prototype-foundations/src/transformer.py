@@ -194,6 +194,28 @@ def build_summary(outputs: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def build_comparison_view(outputs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    return [
+        {
+            "asset_name": item["asset_name"],
+            "pressure_score": item["pressure_score"],
+            "value_fit_score": item["value_fit_score"],
+            "trust_level": item["trust_level"],
+            "suggested_action": item["suggested_action"],
+        }
+        for item in outputs
+    ]
+
+
+def build_demo_view(summary: dict[str, Any], comparison: list[dict[str, Any]], details: list[dict[str, Any]]) -> dict[str, Any]:
+    return {
+        "title": "Technology Pressure + Value Demo View",
+        "summary": summary,
+        "comparison": comparison,
+        "details": details,
+    }
+
+
 def load_json_file(path: str) -> Any:
     with open(path, "r", encoding="utf-8") as file:
         return json.load(file)
@@ -209,20 +231,26 @@ def main() -> None:
     input_path = root / "data" / "batch_input.json"
     output_path = root / "output" / "batch_output.json"
     summary_path = root / "output" / "summary_output.json"
+    comparison_path = root / "output" / "comparison_output.json"
+    demo_view_path = root / "output" / "demo_view.json"
 
     input_records = load_json_file(str(input_path))
     output_records = transform_records(input_records)
     summary = build_summary(output_records)
+    comparison = build_comparison_view(output_records)
+    demo_view = build_demo_view(summary, comparison, output_records)
 
     save_json_file(str(output_path), output_records)
     save_json_file(str(summary_path), summary)
+    save_json_file(str(comparison_path), comparison)
+    save_json_file(str(demo_view_path), demo_view)
 
     print("Batch prototype transformation complete.")
     print("\nSummary:")
     print(summary)
-    print("\nDetailed outputs:")
-    for output_record in output_records:
-        print(output_record)
+    print("\nComparison view:")
+    for row in comparison:
+        print(row)
 
 
 if __name__ == "__main__":
