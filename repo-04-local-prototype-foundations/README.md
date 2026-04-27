@@ -46,3 +46,9 @@ This stage adds:
 - first controlled batch-processing behavior
 - one input file containing multiple records
 - one output file containing multiple results
+
+## Month 4 Day 2 Progress
+This stage adds:
+- batch summary generation
+- a summary output JSON file
+- cleaner local demo behavior through grouped result reporting
