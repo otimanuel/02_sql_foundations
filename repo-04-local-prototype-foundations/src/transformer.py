@@ -207,11 +207,31 @@ def build_comparison_view(outputs: list[dict[str, Any]]) -> list[dict[str, Any]]
     ]
 
 
-def build_demo_view(summary: dict[str, Any], comparison: list[dict[str, Any]], details: list[dict[str, Any]]) -> dict[str, Any]:
+def build_action_summary(outputs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    ranked = sorted(outputs, key=lambda item: item["pressure_score"], reverse=True)
+    return [
+        {
+            "asset_name": item["asset_name"],
+            "priority_rank": index + 1,
+            "pressure_score": item["pressure_score"],
+            "suggested_action": item["suggested_action"],
+            "interpretation": item["interpretation"],
+        }
+        for index, item in enumerate(ranked)
+    ]
+
+
+def build_demo_view(
+    summary: dict[str, Any],
+    comparison: list[dict[str, Any]],
+    details: list[dict[str, Any]],
+    action_summary: list[dict[str, Any]],
+) -> dict[str, Any]:
     return {
         "title": "Technology Pressure + Value Demo View",
         "summary": summary,
         "comparison": comparison,
+        "action_summary": action_summary,
         "details": details,
     }
 
@@ -232,24 +252,27 @@ def main() -> None:
     output_path = root / "output" / "batch_output.json"
     summary_path = root / "output" / "summary_output.json"
     comparison_path = root / "output" / "comparison_output.json"
+    action_summary_path = root / "output" / "action_summary.json"
     demo_view_path = root / "output" / "demo_view.json"
 
     input_records = load_json_file(str(input_path))
     output_records = transform_records(input_records)
     summary = build_summary(output_records)
     comparison = build_comparison_view(output_records)
-    demo_view = build_demo_view(summary, comparison, output_records)
+    action_summary = build_action_summary(output_records)
+    demo_view = build_demo_view(summary, comparison, output_records, action_summary)
 
     save_json_file(str(output_path), output_records)
     save_json_file(str(summary_path), summary)
     save_json_file(str(comparison_path), comparison)
+    save_json_file(str(action_summary_path), action_summary)
     save_json_file(str(demo_view_path), demo_view)
 
     print("Batch prototype transformation complete.")
     print("\nSummary:")
     print(summary)
-    print("\nComparison view:")
-    for row in comparison:
+    print("\nAction summary:")
+    for row in action_summary:
         print(row)
 
 

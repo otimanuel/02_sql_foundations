@@ -58,3 +58,9 @@ This stage adds:
 - a comparison output JSON file
 - cleaner side-by-side result formatting
 - more demo-friendly output structure
+
+## Month 4 Day 4 Progress
+This stage adds:
+- a more visual demo_view output
+- a first lightweight test file
+- stronger local demo structure through layered outputs

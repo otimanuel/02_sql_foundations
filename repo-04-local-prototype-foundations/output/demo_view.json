@@ -1,6 +1,60 @@
 {
   "title": "Technology Pressure + Value Demo View",
-  "summary": {},
-  "comparison": [],
-  "details": []
+  "summary": {
+    "records_processed": 2,
+    "high_pressure_records": 2,
+    "optimize_carefully_count": 1,
+    "reduce_deduplicate_count": 1,
+    "review_count": 0
+  },
+  "comparison": [
+    {
+      "asset_name": "AIEmbeddingStore",
+      "pressure_score": 4.0,
+      "value_fit_score": 4.4,
+      "trust_level": "High",
+      "suggested_action": "optimize carefully"
+    },
+    {
+      "asset_name": "LegacyExports",
+      "pressure_score": 3.8,
+      "value_fit_score": 2.9,
+      "trust_level": "High",
+      "suggested_action": "reduce / deduplicate"
+    }
+  ],
+  "details": [
+    {
+      "asset_name": "AIEmbeddingStore",
+      "pressure_score": 4.0,
+      "value_fit_score": 4.4,
+      "trust_level": "High",
+      "interpretation": "high-pressure, high-value, trust-constrained",
+      "suggested_action": "optimize carefully",
+      "notes": "review caching, lifecycle, and access controls",
+      "derived_hints": {
+        "storage_cost_band": "moderate",
+        "retention_review_needed": "no",
+        "trust_constraint_hint": "high",
+        "value_fit_hint": "high",
+        "ai_amplification_hint": "high"
+      }
+    },
+    {
+      "asset_name": "LegacyExports",
+      "pressure_score": 3.8,
+      "value_fit_score": 2.9,
+      "trust_level": "High",
+      "interpretation": "high-pressure, weaker value-fit",
+      "suggested_action": "reduce / deduplicate",
+      "notes": "review lifecycle, duplication, and ownership metadata",
+      "derived_hints": {
+        "storage_cost_band": "high",
+        "retention_review_needed": "yes",
+        "trust_constraint_hint": "high",
+        "value_fit_hint": "moderate",
+        "ai_amplification_hint": "low"
+      }
+    }
+  ]
 }
