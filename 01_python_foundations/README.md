@@ -51,3 +51,28 @@ By the end of Week 1, this project includes:
 - logging
 - automated tests
 - cleaner execution flow
+
+## Week 2 Completion Summary
+By the end of Week 2, this repo includes:
+- basic schema design
+- inserts
+- filtering
+- aggregation
+- joins
+- CTEs
+- subqueries
+- ranking
+- segmentation
+- course-level reporting logic
+
+## Week 4 Day 1 Progress
+This stage adds:
+- data workflow thinking
+- ingestion-to-output transformation awareness
+- stronger connection between data structure and usable outputs
+
+## Week 4 Day 5 Progress
+This stage adds:
+- SQL reflection discipline
+- stronger self-awareness around query skills and next-step gaps
+
