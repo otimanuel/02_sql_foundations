@@ -221,14 +221,15 @@ def build_action_summary(outputs: list[dict[str, Any]]) -> list[dict[str, Any]]:
     ]
 
 
-def build_demo_view(
+def build_ui_payload(
     summary: dict[str, Any],
     comparison: list[dict[str, Any]],
-    details: list[dict[str, Any]],
     action_summary: list[dict[str, Any]],
+    details: list[dict[str, Any]],
 ) -> dict[str, Any]:
     return {
-        "title": "Technology Pressure + Value Demo View",
+        "system_title": "Technology Pressure + Value Intelligence Engine",
+        "wedge_title": "AI Data Retention, Risk & Storage Pressure Diagnostic",
         "summary": summary,
         "comparison": comparison,
         "action_summary": action_summary,
@@ -254,24 +255,35 @@ def main() -> None:
     comparison_path = root / "output" / "comparison_output.json"
     action_summary_path = root / "output" / "action_summary.json"
     demo_view_path = root / "output" / "demo_view.json"
+    ui_payload_path = root / "output" / "ui_payload.json"
 
     input_records = load_json_file(str(input_path))
     output_records = transform_records(input_records)
     summary = build_summary(output_records)
     comparison = build_comparison_view(output_records)
     action_summary = build_action_summary(output_records)
-    demo_view = build_demo_view(summary, comparison, output_records, action_summary)
+
+    demo_view = {
+        "title": "Technology Pressure + Value Demo View",
+        "summary": summary,
+        "comparison": comparison,
+        "action_summary": action_summary,
+        "details": output_records,
+    }
+
+    ui_payload = build_ui_payload(summary, comparison, action_summary, output_records)
 
     save_json_file(str(output_path), output_records)
     save_json_file(str(summary_path), summary)
     save_json_file(str(comparison_path), comparison)
     save_json_file(str(action_summary_path), action_summary)
     save_json_file(str(demo_view_path), demo_view)
+    save_json_file(str(ui_payload_path), ui_payload)
 
     print("Batch prototype transformation complete.")
     print("\nSummary:")
     print(summary)
-    print("\nAction summary:")
+    print("\nRanked actions:")
     for row in action_summary:
         print(row)
 

@@ -75,3 +75,14 @@ This stage adds:
 This stage adds:
 - UI-ready payload thinking
 - stronger logic-to-interface connection planning
+
+## Month 5 Day 2 Progress
+This stage adds:
+- a cleaner UI-facing payload
+- stronger interface alignment with real prototype outputs
+- tighter separation between engine output and interface display
+
+## Month 5 Day 3 Progress
+This stage adds:
+- a simple demo state model
+- stronger preparation for a more interactive user-facing prototype

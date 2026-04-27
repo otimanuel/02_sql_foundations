@@ -1,0 +1,10 @@
+{
+  "active_view": "summary",
+  "selected_asset": null,
+  "available_views": [
+    "summary",
+    "comparison",
+    "action_summary",
+    "details"
+  ]
+}
