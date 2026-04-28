@@ -1,0 +1,10 @@
+{
+  "start_view": "summary",
+  "flow_order": [
+    "summary",
+    "comparison",
+    "action_summary",
+    "details"
+  ],
+  "primary_goal": "help the user understand pressure, value, trust, and action priorities quickly"
+}

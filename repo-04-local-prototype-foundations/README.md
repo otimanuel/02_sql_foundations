@@ -1,88 +1,63 @@
 # Local Prototype Foundations
 
 ## Overview
-This repository is the first step toward a local prototype for the flagship system.
+This repository contains a Python-based local prototype for a decision system that processes structured asset records and produces action-oriented outputs.
 
-## Goal
-Process one structured record from input to output through:
-- validation
-- normalization
-- derived hints
-- basic scoring
-- interpretation
-- suggested action
+The current prototype demonstrates validation, normalization, transformation, simple scoring, layered outputs, and a UI-facing payload structure.
+
+## What this repository demonstrates
+- Python-based record processing
+- validation and normalization logic
+- derived hint generation
+- pressure/value/trust-oriented output structure
+- batch processing of multiple records
+- layered outputs for summary, comparison, ranked action, and detail
+- lightweight test coverage
+- logic-to-interface payload thinking
 
 ## Project Structure
 ```text
 src/
-  __init__.py
   transformer.py
+
 data/
   sample_input.json
+  sample_input_2.json
+  batch_input.json
+
 output/
   sample_output.json
+  sample_output_2.json
+  batch_output.json
+  summary_output.json
+  comparison_output.json
+  action_summary.json
+  demo_view.json
+  ui_payload.json
+  demo_state.json
+  screen_contract.json
+  demo_flow.json
+
+tests/
+  test_transformer.py
+
+notes/
+  prototype_behavior_notes.md
+  improved_scoring_notes.md
+  two_record_behavior_notes.md
+  batch_behavior_notes.md
+  summary_output_notes.md
+  comparison_output_notes.md
+  demo_view_notes.md
+  action_summary_notes.md
+  ui_ready_payload_notes.md
+  demo_state_notes.md
+  screen_contract_notes.md
+  demo_flow_notes.md
+  usable_demo_script.md
+  final_demo_explanation.md
+  recruiter_facing_prototype_note.md
+  employer_facing_prototype_summary.md
+  final_prototype_pitch.md
+
 README.md
-
-## Month 3 Day 2 Progress
-This stage adds:
-- the first actual transformation script
-- one-record validation and normalization behavior
-- local JSON input-to-output processing
-
-## Month 3 Day 3 Progress
-This stage adds:
-- improved score calculation
-- derived hints in the output
-- more responsive interpretation logic
-
-## Month 3 Day 5 Progress
-This stage adds:
-- infrastructure pressure thinking in the wider flagship
-- batch-processing concept for the local prototype
-- local demo direction for presenting record differences
-
-## Month 4 Day 1 Progress
-This stage adds:
-- first controlled batch-processing behavior
-- one input file containing multiple records
-- one output file containing multiple results
-
-## Month 4 Day 2 Progress
-This stage adds:
-- batch summary generation
-- a summary output JSON file
-- cleaner local demo behavior through grouped result reporting
-
-## Month 4 Day 3 Progress
-This stage adds:
-- a comparison output JSON file
-- cleaner side-by-side result formatting
-- more demo-friendly output structure
-
-## Month 4 Day 4 Progress
-This stage adds:
-- a more visual demo_view output
-- a first lightweight test file
-- stronger local demo structure through layered outputs
-
-## Month 4 Day 5 Progress
-This stage adds:
-- ranked action summary output
-- cleaner demo presentation layer
-- slightly stronger test coverage
-
-## Month 5 Day 1 Progress
-This stage adds:
-- UI-ready payload thinking
-- stronger logic-to-interface connection planning
-
-## Month 5 Day 2 Progress
-This stage adds:
-- a cleaner UI-facing payload
-- stronger interface alignment with real prototype outputs
-- tighter separation between engine output and interface display
-
-## Month 5 Day 3 Progress
-This stage adds:
-- a simple demo state model
-- stronger preparation for a more interactive user-facing prototype
